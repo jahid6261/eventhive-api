@@ -10,4 +10,8 @@ router.post("/",authMiddleware.verifyToken,
     eventController.createEvent
 );
 
+
+router.get("/", eventController.getAllEvents);
+router.get("/:id", eventController.getSingleEvent);
+
 export default router

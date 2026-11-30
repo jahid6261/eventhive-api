@@ -44,6 +44,55 @@ const createEvent = async (
   return result.rows[0];
 };
 
+
+
+const getAllEvents = async (search?: string) => {
+  let query = `
+    SELECT *
+    FROM events
+  `;
+
+  const values: string[] = [];
+
+  if (search) {
+    query += `
+      WHERE title ILIKE $1
+      OR description ILIKE $1
+    `;
+
+    values.push(`%${search}%`);
+  }
+
+  query += ` ORDER BY created_at DESC`;
+
+  const result = await pool.query(query, values);
+
+  return result.rows;
+};
+
+
+
+
+const getSingleEvent = async (id: number) => {
+  const result = await pool.query(
+    `SELECT 
+      events.*,
+      json_build_object(
+        'id', users.id,
+        'name', users.name,
+        'email', users.email
+      ) AS organizer
+    FROM events
+    JOIN users ON events.organizer_id = users.id
+    WHERE events.id = $1`,
+    [id]
+  );
+
+  return result.rows[0];
+};
+
 export const eventService = {
   createEvent,
+  getAllEvents,
+  getSingleEvent,
 };
