@@ -28,10 +28,27 @@ const createTableQuery = `
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
-    
+
     CONSTRAINT available_seats_check
       CHECK (available_seats >= 0 AND available_seats <= total_seats)
 );
+
+
+
+  CREATE TABLE IF NOT EXISTS bookings (
+    id SERIAL PRIMARY KEY,
+    event_id INTEGER NOT NULL
+      REFERENCES events(id) ON DELETE CASCADE,
+    attendee_id INTEGER NOT NULL
+      REFERENCES users(id),
+    tickets_booked INTEGER NOT NULL
+      CHECK (tickets_booked > 0),
+    total_price NUMERIC(10,2) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'confirmed'
+      CHECK (status IN ('confirmed', 'cancelled')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  );
 
   CREATE OR REPLACE FUNCTION update_updated_at()
   RETURNS TRIGGER AS $$
@@ -47,6 +64,9 @@ const createTableQuery = `
   BEFORE UPDATE ON users
   FOR EACH ROW
   EXECUTE FUNCTION update_updated_at();
+
+
+
 `;
 
 export const initDb = async () => {
