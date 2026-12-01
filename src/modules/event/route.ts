@@ -13,5 +13,16 @@ router.post("/",authMiddleware.verifyToken,
 
 router.get("/", eventController.getAllEvents);
 router.get("/:id", eventController.getSingleEvent);
+router.patch(  "/:id", authMiddleware.verifyToken , authMiddleware.authorizedRoles("organizer"),
+  eventController.updateEvent
+);
+
+
+router.delete("/:id",authMiddleware.verifyToken, authMiddleware.authorizedRoles("organizer"), eventController.deleteEvent
+);
+
+  
+ 
+
 
 export default router
