@@ -12,4 +12,13 @@ router.post(
   bookingController.createBooking
 );
 
+
+router.get( "/", authMiddleware.verifyToken, bookingController.getUserBookings
+    
+);                 
+ 
+
+
+
+
 export default router;

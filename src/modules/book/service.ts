@@ -84,6 +84,35 @@ const createBooking = async (
   }
 };
 
+
+
+
+
+const getUserBookings = async (userId: number) => {
+  const result = await pool.query(
+    `SELECT
+      bookings.id,
+      json_build_object(
+        'id', events.id,
+        'title', events.title,
+        'date', events.date,
+        'location', events.location
+      ) AS event,
+      bookings.tickets_booked,
+      bookings.total_price,
+      bookings.status,
+      bookings.created_at
+    FROM bookings
+    JOIN events ON bookings.event_id = events.id
+    WHERE bookings.attendee_id = $1
+    ORDER BY bookings.created_at DESC`,
+    [userId]
+  );
+
+  return result.rows;
+};
+
 export const bookingService = {
   createBooking,
+   getUserBookings,
 };
