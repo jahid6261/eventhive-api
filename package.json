@@ -1,14 +1,16 @@
 {
   "name": "assigenment2",
   "version": "1.0.0",
+   
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "dev": "tsx watch ./src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+"type": "module",
+"scripts": {
+  "start": "node dist/server.js",
+  "dev": "tsx watch ./src/server.ts",
+  "build": "tsup src/server.ts --format esm --platform node --target node22 --out-dir dist --clean",
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -20,6 +22,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
+    "tsup": "^9.0.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },

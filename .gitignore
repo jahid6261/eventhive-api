@@ -4,3 +4,4 @@ dist/
 .env
 readmead.md
 package-lock.json
+.vercel
