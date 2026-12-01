@@ -15,8 +15,15 @@ router.post(
 
 router.get( "/", authMiddleware.verifyToken, bookingController.getUserBookings
     
-);                 
+);     
+
+
+router.patch( "/:id/cancel",authMiddleware.verifyToken,bookingController.cancelBooking    
+);
  
+
+ 
+
 
 
 
